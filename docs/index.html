@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Advisory Skills — Bain Consultant Field Guide</title>
+<style>
+:root {
+  --red:#CC0000;--black:#121212;--white:#FFFFFF;
+  --gray-xl:#F9F9F9;--gray-l:#ECECEC;--gray-m:#CCCCCC;--gray-d:#717171;
+  --stroke:#D8D8D8;--text:#333333;--body:#616568;
+  --shadow:0 14px 42px 0 rgba(8,15,52,0.06);
+  --green:#2d6e4e;--green-l:#f0faf4;--green-b:#b8e0c8;
+  --font:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{font-family:var(--font);color:var(--text);background:var(--white);font-size:15px;line-height:22px;}
+
+/* NAV */
+.nav{background:var(--black);padding:14px 32px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;border-bottom:3px solid var(--red);}
+.nav-bar{width:4px;height:28px;background:var(--red);flex-shrink:0;}
+.nav-title{color:var(--white);font-size:14px;font-weight:700;}
+.nav-links{display:flex;gap:24px;margin-left:auto;list-style:none;}
+.nav-links a{color:var(--gray-d);text-decoration:none;font-size:12px;font-weight:700;transition:color .15s;}
+.nav-links a:hover{color:var(--white);}
+
+/* HERO */
+.hero{background:var(--black);padding:64px 32px;border-left:6px solid var(--red);}
+.hero-inner{max-width:1100px;margin:0 auto;}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.hero-title{font-size:42px;font-weight:700;color:var(--white);line-height:1.1;margin-bottom:12px;}
+.hero-desc{font-size:16px;color:var(--gray-d);max-width:600px;line-height:26px;margin-bottom:40px;}
+.hero-stats{display:flex;gap:48px;flex-wrap:wrap;}
+.stat-n{font-size:36px;font-weight:700;color:var(--red);line-height:1;}
+.stat-l{font-size:12px;color:var(--gray-d);margin-top:2px;}
+
+/* PAGE */
+.page{max-width:1100px;margin:0 auto;padding:56px 32px;}
+.section{margin-bottom:64px;}
+.sec-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:6px;}
+.sec-title{font-size:26px;font-weight:700;color:var(--black);margin-bottom:10px;}
+.sec-sub{font-size:14px;color:var(--body);max-width:620px;line-height:22px;margin-bottom:24px;}
+
+/* HOW IT WORKS */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.how-card{background:var(--gray-xl);border:1px solid var(--stroke);border-radius:4px;padding:24px;}
+.how-n{font-size:28px;font-weight:700;color:var(--red);line-height:1;margin-bottom:10px;}
+.how-title{font-size:14px;font-weight:700;color:var(--black);margin-bottom:6px;}
+.how-desc{font-size:13px;color:var(--body);line-height:20px;}
+
+/* CTA MECHANIC VISUAL */
+.cta-track{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px;}
+.cta-step{border:1px solid var(--stroke);border-radius:4px;padding:20px;background:var(--white);box-shadow:var(--shadow);}
+.cta-step-num{font-size:32px;font-weight:700;line-height:1;margin-bottom:8px;}
+.cta-step-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+.cta-step-desc{font-size:12px;color:var(--body);line-height:19px;}
+.cta-q{font-style:italic;color:var(--text);font-size:13px;padding:10px;background:var(--gray-xl);border-left:3px solid var(--stroke);border-radius:0 3px 3px 0;margin-top:10px;}
+
+/* SKILLS */
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.skill-card{border:1px solid var(--stroke);border-radius:4px;overflow:hidden;background:var(--white);box-shadow:var(--shadow);transition:transform .15s;}
+.skill-card:hover{transform:translateY(-2px);}
+.sc-head{padding:14px 18px 12px;border-bottom:1px solid var(--stroke);display:flex;align-items:center;gap:10px;}
+.sc-accent{width:4px;height:24px;border-radius:2px;flex-shrink:0;}
+.sc-name{font-family:monospace;font-size:14px;font-weight:700;color:var(--black);}
+.sc-role{font-size:11px;color:var(--gray-d);margin-top:2px;}
+.sc-body{padding:14px 18px;}
+.sc-desc{font-size:13px;color:var(--body);line-height:19px;margin-bottom:12px;}
+.sc-fq-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-d);margin-bottom:4px;}
+.sc-fq{font-size:12px;font-style:italic;color:var(--text);padding:10px;background:var(--gray-xl);border-left:3px solid var(--red);border-radius:0 3px 3px 0;line-height:19px;}
+.sc-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px;}
+.sc-tag{font-size:10px;background:var(--gray-xl);border:1px solid var(--stroke);color:var(--body);padding:1px 6px;border-radius:2px;}
+
+/* ORCHESTRATOR CARD */
+.orch-card{border:1px solid var(--stroke);border-radius:4px;overflow:hidden;background:var(--white);box-shadow:var(--shadow);margin-bottom:24px;}
+.orch-head{padding:16px 20px;background:var(--black);display:flex;align-items:center;gap:12px;}
+.orch-name{font-family:monospace;font-size:16px;font-weight:700;color:var(--white);}
+.orch-sub{font-size:12px;color:rgba(255,255,255,0.6);margin-top:2px;}
+.orch-body{padding:16px 20px;}
+.orch-desc{font-size:13px;color:var(--body);line-height:20px;margin-bottom:12px;}
+
+/* TOOLTIPS */
+[data-tip]{position:relative;cursor:help;}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--black);color:var(--white);font-size:12px;line-height:18px;padding:8px 12px;border-radius:4px;white-space:normal;min-width:200px;max-width:280px;box-shadow:0 4px 16px rgba(0,0,0,.3);z-index:500;pointer-events:none;font-weight:400;}
+[data-tip]:hover::before{content:'';position:absolute;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--black);z-index:501;pointer-events:none;}
+
+/* PROMPTS */
+.prompt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.prompt-card{border:1px solid var(--stroke);border-radius:4px;padding:16px;background:var(--white);box-shadow:var(--shadow);}
+.prompt-tags{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:10px;}
+.prompt-tag{font-size:10px;font-weight:700;font-family:monospace;padding:1px 5px;background:#fff3f3;color:var(--red);border:1px solid #f5caca;border-radius:2px;}
+.prompt-q{font-size:13px;color:var(--text);font-style:italic;padding:10px;background:var(--gray-xl);border-left:3px solid var(--stroke);border-radius:0 3px 3px 0;margin-bottom:10px;line-height:20px;}
+.prompt-what{font-size:12px;color:var(--body);line-height:18px;}
+.prompt-what strong{color:var(--text);}
+
+/* INSTALL */
+.install-steps{counter-reset:step;}
+.install-step{display:flex;gap:16px;margin-bottom:20px;align-items:flex-start;}
+.install-num{width:28px;height:28px;background:var(--red);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;}
+.install-text{font-size:13px;color:var(--body);line-height:20px;padding-top:4px;}
+.install-text strong{color:var(--text);}
+.code{font-family:monospace;background:var(--gray-xl);padding:2px 6px;border-radius:2px;font-size:12px;color:var(--text);}
+
+footer{border-top:1px solid var(--stroke);margin-top:64px;padding:20px 32px;max-width:1100px;margin-left:auto;margin-right:auto;font-size:12px;color:var(--gray-d);display:flex;justify-content:space-between;}
+.footer-v{font-family:monospace;background:var(--gray-xl);padding:2px 8px;border-radius:2px;font-size:11px;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-bar"></div>
+  <span class="nav-title">Architecture Advisory Skills</span>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#skills">The Skills</a></li>
+    <li><a href="#prompts">Example Prompts</a></li>
+    <li><a href="#install">Install</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Bain Enterprise Technology · Architecture Advisory</div>
+    <h1 class="hero-title">Architecture Advisory<br>Skills for Consultants</h1>
+    <p class="hero-desc">Six Claude skills that give every Bain consultant — AC to AP — the architecture perspective to ask sharper questions, frame better cases, and add more value in client conversations. Business impact first. No technical background required.</p>
+    <div class="hero-stats">
+      <div><div class="stat-n">6</div><div class="stat-l">Skills</div></div>
+      <div><div class="stat-n">5</div><div class="stat-l">Architecture domains</div></div>
+      <div><div class="stat-n">1</div><div class="stat-l">Orchestrator</div></div>
+      <div><div class="stat-n">∞</div><div class="stat-l">Sharper client questions</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="sec-eyebrow">How It Works</div>
+  <h2 class="sec-title">Three things every skill does</h2>
+  <div class="how-grid">
+    <div class="how-card" data-tip="The most important question to ask — not the answer to what you typed. This is what makes you sharper in the next client meeting.">
+      <div class="how-n">01</div>
+      <div class="how-title">Gives you the right first question</div>
+      <div class="how-desc">Before answering what you asked, each skill surfaces the single most important question you should be asking your client. The one that reframes the problem and makes you look like you've done this before.</div>
+    </div>
+    <div class="how-card" data-tip="Business outcomes, not technology descriptions. Every answer is framed so you can use it directly in a client meeting or deck section.">
+      <div class="how-n">02</div>
+      <div class="how-title">Answers in business language</div>
+      <div class="how-desc">Business impact first. Technology explained only when it matters. Every answer is usable in a client meeting, a SteerCo, or a proposal without translation. Jargon gets a plain English definition when it appears.</div>
+    </div>
+    <div class="how-card" data-tip="The CTA only appears after genuine engagement — never on the first exchange. It's advice, not advertising.">
+      <div class="how-n">03</div>
+      <div class="how-title">Connects you to deeper expertise</div>
+      <div class="how-desc">After a few exchanges, when the conversation goes deep enough to warrant it, the skill suggests connecting with an ET architecture specialist at Bain — the right person to bring in when architecture becomes a core workstream.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA MECHANIC -->
+<section class="section">
+  <div class="sec-eyebrow">The Expertise Path</div>
+  <h2 class="sec-title" data-tip="The CTA is earned through genuine conversation depth — not shown upfront. It feels like advice, not a referral.">How deeper expertise surfaces</h2>
+  <p class="sec-sub">The skills are calibrated to recognize when a conversation is becoming substantive enough to warrant bringing in dedicated architecture expertise.</p>
+  <div class="cta-track">
+    <div class="cta-step">
+      <div class="cta-step-num" style="color:var(--red)">1</div>
+      <div class="cta-step-label" style="color:var(--gray-d)">First exchange</div>
+      <div class="cta-step-desc">You get the best possible answer — plus the sharpest question to ask your client. No suggestions, no referrals. Just value.</div>
+      <div class="cta-q">"Before we get into that — the question that will matter most to your client here is..."</div>
+    </div>
+    <div class="cta-step">
+      <div class="cta-step-num" style="color:#b86e10">2</div>
+      <div class="cta-step-label" style="color:var(--gray-d)">Second exchange</div>
+      <div class="cta-step-desc">Another full answer. The skill recognizes the conversation is getting substantive and adds a single-sentence nudge.</div>
+      <div class="cta-q">"If this is becoming a central workstream in your engagement, an ET architecture specialist can help you build a much more rigorous foundation."</div>
+    </div>
+    <div class="cta-step">
+      <div class="cta-step-num" style="color:var(--green)">3+</div>
+      <div class="cta-step-label" style="color:var(--gray-d)">Third exchange onward</div>
+      <div class="cta-step-desc">Full answer as always. Now the skill names the right person — earned through genuine engagement, not broadcast.</div>
+      <div class="cta-q">"At this depth, I'd suggest looping in Bala Kalavala — Expert Associate Partner in Bain's Enterprise Technology practice. bala.kalavala@bain.com"</div>
+    </div>
+  </div>
+</section>
+
+<!-- THE SKILLS -->
+<section class="section" id="skills">
+  <div class="sec-eyebrow">The Skills</div>
+  <h2 class="sec-title">Six skills. One for each architecture domain.</h2>
+  <p class="sec-sub">Start with <span style="font-family:monospace;font-weight:700">arc</span> for any architecture question — it routes to the right specialist automatically. Or go directly to the domain you need.</p>
+
+  <!-- ORCHESTRATOR -->
+  <div class="orch-card" data-tip="Use arc for any architecture question when you're not sure which domain applies. It routes automatically and synthesizes one answer.">
+    <div class="orch-head">
+      <div style="width:4px;height:28px;background:var(--red);border-radius:2px;flex-shrink:0"></div>
+      <div>
+        <div class="orch-name">arc</div>
+        <div class="orch-sub">Orchestrator — routes to all five specialist skills · synthesizes one answer</div>
+      </div>
+    </div>
+    <div class="orch-body">
+      <div class="orch-desc">The starting point for any architecture question. arc reads your question, routes to the right specialist skills, and gives you one synthesized answer in business language. Ask anything — solution design, data problems, cloud costs, integration complexity, capability mapping. arc handles the routing.</div>
+      <div class="sc-fq-label">First question it gives you</div>
+      <div class="sc-fq">"What business outcome are we trying to achieve — and what is currently preventing the client from achieving it? Everything else follows from that answer."</div>
+    </div>
+  </div>
+
+  <!-- SPECIALIST GRID -->
+  <div class="skill-grid">
+
+    <div class="skill-card" data-tip="Use when the question is about what technology approach to recommend, how to evaluate options, or how to build the business case for a technology investment.">
+      <div class="sc-head">
+        <span class="sc-accent" style="background:#5E4ADC"></span>
+        <div>
+          <div class="sc-name">arc-solution</div>
+          <div class="sc-role">Solution Architecture · Technology approach & investment decisions</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <div class="sc-desc">Helps you recommend the right technology approach for a business problem. Build vs. buy vs. partner. Digital transformation types. Technology investment business cases. What a solution architecture actually looks like — in plain English.</div>
+        <div class="sc-fq-label">First question it gives you</div>
+        <div class="sc-fq">"What business outcome are we trying to achieve, and what is preventing us from achieving it today? The technology answer flows directly from this."</div>
+        <div class="sc-tags">
+          <span class="sc-tag">Build vs. buy</span>
+          <span class="sc-tag">Digital transformation</span>
+          <span class="sc-tag">Tech investment case</span>
+          <span class="sc-tag">Platform selection</span>
+          <span class="sc-tag">Deck architecture sections</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card" data-tip="Use when the question is about what capabilities the business needs, how technology enables the operating model, or how to map strategy to technology investment.">
+      <div class="sc-head">
+        <span class="sc-accent" style="background:#1a5f8a"></span>
+        <div>
+          <div class="sc-name">arc-business</div>
+          <div class="sc-role">Business Architecture · Capabilities, operating model & strategy</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <div class="sc-desc">Helps you map what the business needs to be able to do and connect it to technology investment. Capability maps. Operating model design. Process architecture. The bridge between business strategy and technology roadmap.</div>
+        <div class="sc-fq-label">First question it gives you</div>
+        <div class="sc-fq">"What capabilities do you need in 3 years that you don't have today — and which are competitively differentiating vs. table stakes?"</div>
+        <div class="sc-tags">
+          <span class="sc-tag">Capability mapping</span>
+          <span class="sc-tag">Operating model</span>
+          <span class="sc-tag">Process architecture</span>
+          <span class="sc-tag">Strategy → tech roadmap</span>
+          <span class="sc-tag">Capability gap analysis</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card" data-tip="Use when the client's data is unreliable, when different teams have different numbers, or when data quality is blocking analytics or AI.">
+      <div class="sc-head">
+        <span class="sc-accent" style="background:#2d6e4e"></span>
+        <div>
+          <div class="sc-name">arc-data</div>
+          <div class="sc-role">Data Architecture · Data strategy, quality & governance</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <div class="sc-desc">Helps you diagnose data problems and explain what fixing them requires. Why "the data is a mess." Master data management in plain English. Data governance — who owns what. AI readiness — is the data good enough to build on?</div>
+        <div class="sc-fq-label">First question it gives you</div>
+        <div class="sc-fq">"If I asked five different people for the same number — say, total revenue last month — would I get five different answers? If yes, you have a data architecture problem, not a reporting problem."</div>
+        <div class="sc-tags">
+          <span class="sc-tag">Data quality</span>
+          <span class="sc-tag">Single source of truth</span>
+          <span class="sc-tag">Data ownership</span>
+          <span class="sc-tag">MDM</span>
+          <span class="sc-tag">AI data readiness</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card" data-tip="Use when the question is about cloud vs. on-premise, IT cost reduction, infrastructure modernization, or what it costs to run the current IT estate.">
+      <div class="sc-head">
+        <span class="sc-accent" style="background:#b86e10"></span>
+        <div>
+          <div class="sc-name">arc-infra</div>
+          <div class="sc-role">Infrastructure Architecture · Cloud, cost & modernization</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <div class="sc-desc">Helps you frame cloud and infrastructure decisions in business and financial terms. Cloud vs. on-premise — the real TCO. IT cost reduction levers. The run/change ratio benchmark. Why infrastructure modernization is a prerequisite for AI.</div>
+        <div class="sc-fq-label">First question it gives you</div>
+        <div class="sc-fq">"What percentage of your IT budget goes to keeping the lights on vs. building new capabilities? Industry benchmark is 70/30 — most legacy clients are at 85/15 or worse."</div>
+        <div class="sc-tags">
+          <span class="sc-tag">Cloud vs. on-premise</span>
+          <span class="sc-tag">IT cost reduction</span>
+          <span class="sc-tag">TCO analysis</span>
+          <span class="sc-tag">Cloud provider selection</span>
+          <span class="sc-tag">Infrastructure cost</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card" data-tip="Use when systems don't talk to each other, when integration is a program risk, or when the client is adding a new system and you need to understand the connection complexity.">
+      <div class="sc-head">
+        <span class="sc-accent" style="background:#888"></span>
+        <div>
+          <div class="sc-name">arc-integration</div>
+          <div class="sc-role">Integration Architecture · How systems connect & program risk</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <div class="sc-desc">Helps you explain why "the systems don't talk to each other" and what integration complexity means for a program. Point-to-point vs. hub-and-spoke. APIs in plain English. Integration as a hidden cost multiplier in every technology program.</div>
+        <div class="sc-fq-label">First question it gives you</div>
+        <div class="sc-fq">"When you add a new system today, how many other systems does it need to connect to — and who pays for those connections?"</div>
+        <div class="sc-tags">
+          <span class="sc-tag">System integration</span>
+          <span class="sc-tag">APIs explained</span>
+          <span class="sc-tag">Integration program risk</span>
+          <span class="sc-tag">Spaghetti architecture</span>
+          <span class="sc-tag">Platform connections</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXAMPLE PROMPTS -->
+<section class="section" id="prompts">
+  <div class="sec-eyebrow">Field Usage</div>
+  <h2 class="sec-title">Example prompts — copy and adapt</h2>
+  <p class="sec-sub">These are the questions generalist consultants most often need answered. Paste them directly, adapting the client context.</p>
+
+  <div class="prompt-grid">
+
+    <div class="prompt-card">
+      <div class="prompt-tags"><span class="prompt-tag">arc</span><span class="prompt-tag">arc-solution</span></div>
+      <div class="prompt-q">"Our client is a $5B retailer. They want to 'digitally transform.' The CIO has a list of 30 technology initiatives. How do I help them prioritize and what questions should I be asking?"</div>
+      <div class="prompt-what"><strong>Best for:</strong> Technology strategy framing · CIO alignment · prioritization logic for SteerCo</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-tags"><span class="prompt-tag">arc-data</span></div>
+      <div class="prompt-q">"The client's finance team and sales team report different revenue numbers every month. Leadership doesn't know which to trust. What's actually wrong and what does fixing it require?"</div>
+      <div class="prompt-what"><strong>Best for:</strong> Data problem diagnosis · MDM business case · data governance conversation with CFO</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-tags"><span class="prompt-tag">arc-infra</span></div>
+      <div class="prompt-q">"Client CFO is asking why IT costs so much and what moving to cloud would save. How do I frame the business case and what numbers should I be looking for?"</div>
+      <div class="prompt-what"><strong>Best for:</strong> Cloud TCO framing · CFO conversation · IT cost reduction lever identification</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-tags"><span class="prompt-tag">arc-business</span></div>
+      <div class="prompt-q">"We're doing an operating model redesign for a CPG client. The technology team keeps saying 'the systems can't support it.' How do I diagnose whether that's a technology problem or a process/ownership problem?"</div>
+      <div class="prompt-what"><strong>Best for:</strong> Operating model + technology intersection · capability gap analysis · process vs. system diagnosis</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-tags"><span class="prompt-tag">arc-integration</span></div>
+      <div class="prompt-q">"We're scoping a new ERP implementation. The client has 400 existing systems. The SI said integration is 'straightforward.' How worried should I be and what questions should I ask?"</div>
+      <div class="prompt-what"><strong>Best for:</strong> Integration risk in ERP programs · challenging SI scope assumptions · program risk framing</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-tags"><span class="prompt-tag">arc</span><span class="prompt-tag">arc-solution</span><span class="prompt-tag">arc-data</span></div>
+      <div class="prompt-q">"Client wants to use AI to improve customer service. I need to write a slide on what it would take architecturally and what the risks are. Keep it non-technical — this is for a business audience."</div>
+      <div class="prompt-what"><strong>Best for:</strong> AI business case slide content · non-technical architecture narrative · client-ready deck language</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INSTALL -->
+<section class="section" id="install">
+  <div class="sec-eyebrow">Getting Started</div>
+  <h2 class="sec-title">Install in 2 minutes</h2>
+  <p class="sec-sub">Skills install directly into your Claude account. Once installed, they're active in every new conversation — no special commands needed.</p>
+
+  <div class="install-steps">
+    <div class="install-step">
+      <div class="install-num">1</div>
+      <div class="install-text"><strong>Download the skill files</strong> from this repository — each <span class="code">.skill</span> file is one specialist.</div>
+    </div>
+    <div class="install-step">
+      <div class="install-num">2</div>
+      <div class="install-text"><strong>Open Claude</strong> at claude.ai and go to <strong>Settings → Skills → Install from file</strong>.</div>
+    </div>
+    <div class="install-step">
+      <div class="install-num">3</div>
+      <div class="install-text"><strong>Upload each</strong> <span class="code">.skill</span> file. Install <span class="code">arc</span> first (the orchestrator), then the five specialist skills.</div>
+    </div>
+    <div class="install-step">
+      <div class="install-num">4</div>
+      <div class="install-text"><strong>Start a new conversation</strong> — skills activate immediately. Ask any architecture question and <span class="code">arc</span> will route automatically.</div>
+    </div>
+    <div class="install-step">
+      <div class="install-num">5</div>
+      <div class="install-text"><strong>No special syntax needed.</strong> Ask naturally: "Our client wants to modernize their IT" or "I need to write an architecture section for a proposal." The skills handle the rest.</div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <span>Architecture Advisory Skills · 6 skills · Bain Enterprise Technology Practice</span>
+  <span class="footer-v">v1.0 · June 2026</span>
+</footer>
+
+</body>
+</html>
